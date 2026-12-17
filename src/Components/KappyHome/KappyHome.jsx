@@ -9,6 +9,7 @@ import TypeReveal from "../../SubComponents/TypeReveal/TypeReveal";
 import HeroOrbit from "../../SubComponents/HeroOrbit/HeroOrbit";
 import PostMarquee from "../../SubComponents/PostMarquee/PostMarquee";
 import AppShowcase from "../../SubComponents/AppShowcase/AppShowcase";
+import MotionPlayer from "../../SubComponents/MotionPlayer/MotionPlayer";
 import CountUp from "../../SubComponents/CountUp/CountUp";
 import KappyHomeFooter from "../../SubComponents/KappyHomeFooter/KappyHomeFooter";
 import TornPanel from "../../SubComponents/TornPanel/TornPanel";
@@ -18,6 +19,16 @@ import { FiHeart, FiBarChart2, FiFlag } from "react-icons/fi";
 
 import usePageMeta from "../../hooks/usePageMeta";
 import { KAMPOS_APP_URL } from "../../constants/app";
+
+// Wide cut for laptops/tablets, vertical story for phones.
+const MOTION_LANDSCAPE = {
+  src: "/Videos/kampos-wide.mp4",
+  poster: "/Videos/kampos-wide-poster.jpg",
+};
+const MOTION_PORTRAIT = {
+  src: "/Videos/kampos-story-lite.mp4",
+  poster: "/Videos/kampos-story-poster.jpg",
+};
 
 const MotionLink = motion(Link);
 
@@ -349,7 +360,11 @@ const KappyHome = () => {
         <HeroOrbit />
       </section>
       <TornPanel className="kappy-home-third-sec">
-        <div></div>
+        <MotionPlayer
+          landscape={MOTION_LANDSCAPE}
+          portrait={MOTION_PORTRAIT}
+          title="Kampos motion design"
+        />
       </TornPanel>
 
       <section className="kappy-home-fourth-sec">

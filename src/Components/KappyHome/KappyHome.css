@@ -96,18 +96,9 @@
   justify-content: center;
   align-items: center;
   padding-block: clamp(2rem, 8vw, 5rem);
+  padding-inline: clamp(0.75rem, 4vw, 4rem);
   max-width: 1920px;
   margin-inline: auto;
-}
-
-.kappy-home-third-sec div {
-  width: 90%;
-  margin: 0 auto;
-  background-color: #d9d9d9;
-  aspect-ratio: 1330 / 683;
-  max-width: 1330px;
-  text-align: center;
-  border-radius: 32px;
 }
 
 /* Fourth Section */

@@ -1,0 +1,256 @@
+/* Styled to match the Kampos app UI: brand blue #165abf, white surfaces,
+   pill shapes, Nunito, soft blue-tinted shadows. */
+.motion-player {
+  --mp-brand: #165abf;
+  --mp-brand-dark: #0e3e87;
+  position: relative;
+  width: 100%;
+  margin: 0 auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 32px;
+  overflow: hidden;
+  background: #0b2a5c;
+  box-shadow: 0 24px 60px -12px rgba(8, 30, 70, 0.55);
+  font-family: "Nunito", sans-serif;
+  color: var(--mp-brand);
+  outline: none;
+}
+
+/* Wide cut — as wide as the panel allows, up to 1440px. The 16:9 ratio is
+   locked, so widening only scales it (never stretches). Also never taller
+   than ~90% of the screen so the control bar stays in view on a short
+   laptop. */
+.motion-player.is-landscape {
+  max-width: min(1440px, calc(90vh * 16 / 9));
+}
+
+/* Vertical story — phones only, so it's just the panel width. */
+.motion-player.is-portrait {
+  aspect-ratio: 9 / 16;
+  max-width: 440px;
+}
+
+.motion-player:focus-visible {
+  box-shadow: 0 0 0 4px #0bb0ff, 0 24px 60px -12px rgba(8, 30, 70, 0.55);
+}
+
+.motion-player-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+.motion-player.is-fs {
+  width: 100%;
+  max-width: none;
+  border: 0;
+  border-radius: 0;
+  aspect-ratio: auto;
+}
+
+.motion-player.is-fs .motion-player-video {
+  object-fit: contain;
+  background: #000;
+}
+
+.motion-player-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  box-shadow: none;
+  font-weight: 800;
+  font-size: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+/* Big centre play — same blue primary look as the app's buttons, with a
+   white ring and a soft pulse so it reads as the thing to press. */
+.motion-player-big {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(64px, 10vw, 104px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: var(--mp-brand);
+  color: #fff;
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  padding-left: 0.35rem;
+  cursor: pointer;
+  box-shadow: 0 14px 30px -8px rgba(22, 90, 191, 0.7);
+  animation: mp-pulse 2.4s ease-out infinite;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.motion-player-big:hover {
+  transform: translate(-50%, -50%) scale(1.07);
+  background: #fff;
+  color: var(--mp-brand);
+}
+
+.motion-player-big:active {
+  transform: translate(-50%, -50%) scale(0.96);
+}
+
+@keyframes mp-pulse {
+  0% { box-shadow: 0 14px 30px -8px rgba(22, 90, 191, 0.7), 0 0 0 0 rgba(255, 255, 255, 0.5); }
+  70%, 100% { box-shadow: 0 14px 30px -8px rgba(22, 90, 191, 0.7), 0 0 0 26px rgba(255, 255, 255, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-player-big { animation: none; }
+}
+
+/* Floating white pill control bar (like the app's bottom nav pill) */
+.motion-player-bar {
+  position: absolute;
+  left: clamp(0.6rem, 2vw, 1.25rem);
+  right: clamp(0.6rem, 2vw, 1.25rem);
+  bottom: clamp(0.6rem, 2vw, 1.25rem);
+  padding: 0.45rem clamp(0.6rem, 1.5vw, 1.1rem) 0.5rem;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 12px 30px -8px rgba(8, 30, 70, 0.5);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.motion-player.is-ui .motion-player-bar {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.motion-player-scrub {
+  position: relative;
+  height: 16px;
+  display: flex;
+  align-items: center;
+}
+
+.motion-player-track {
+  position: relative;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(22, 90, 191, 0.14);
+  overflow: hidden;
+  transition: height 0.15s ease;
+}
+
+.motion-player-scrub:hover .motion-player-track {
+  height: 9px;
+}
+
+.motion-player-buf,
+.motion-player-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: inherit;
+}
+
+.motion-player-buf {
+  background: rgba(22, 90, 191, 0.2);
+}
+
+.motion-player-fill {
+  background: var(--mp-brand);
+}
+
+.motion-player-scrub input[type="range"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.motion-player-row {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.1rem, 0.8vw, 0.4rem);
+  margin-top: 0.15rem;
+}
+
+.motion-player-row button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--mp-brand);
+  font-size: 1.25rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.motion-player-row button:hover {
+  background: rgba(22, 90, 191, 0.1);
+}
+
+.motion-player-row button:active {
+  transform: scale(0.92);
+}
+
+.motion-player-row button:focus-visible {
+  outline: 2px solid #0bb0ff;
+}
+
+.motion-player-skip {
+  position: absolute;
+  font-size: 0.5rem;
+  font-weight: 800;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.motion-player-time {
+  margin-left: 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.motion-player-spacer {
+  flex: 1;
+}
+
+@media (max-width: 600px) {
+  .motion-player {
+    border-radius: 20px;
+  }
+  .motion-player-bar {
+    border-radius: 22px;
+  }
+  .motion-player-row button {
+    width: 34px;
+    height: 34px;
+    font-size: 1.1rem;
+  }
+  .motion-player-time {
+    font-size: 0.72rem;
+  }
+}
+
+@media (max-width: 700px) {
+  body.mp-controls-open .kappy-header-menu-btn {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
